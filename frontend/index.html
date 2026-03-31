@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Littering Violations</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">GarbageGuard v2</p>
+        <h1>Live littering violations</h1>
+        <p class="lede">Browse saved violations, play the clip, and watch new incidents appear instantly over WebSocket.</p>
+      </div>
+      <div class="status-card">
+        <span class="status-dot"></span>
+        <div>
+          <strong id="connectionStatus">Connecting</strong>
+          <p id="connectionDetail">Waiting for the live feed</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="summary-row">
+        <article class="metric">
+          <span>Total saved</span>
+          <strong id="totalCount">0</strong>
+        </article>
+        <article class="metric">
+          <span>Latest event</span>
+          <strong id="latestEvent">None yet</strong>
+        </article>
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Violations</h2>
+          <button id="refreshBtn" type="button">Refresh</button>
+        </div>
+        <div id="violationsGrid" class="grid"></div>
+        <div id="emptyState" class="empty-state hidden">
+          No violations have been saved yet.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="modalTitle">Violation clip</h3>
+        <button id="closeModal" type="button">Close</button>
+      </div>
+      <video id="clipPlayer" controls playsinline></video>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

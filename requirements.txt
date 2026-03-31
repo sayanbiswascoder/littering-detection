@@ -1,0 +1,6 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+opencv-python-headless
+numpy
+ultralytics
+deep-sort-realtime
